@@ -1,0 +1,48 @@
+"study","country","type","currency","cost"
+"fernandes_2022","Brazil","AZ","usd",3.16
+"fernandes_2022","Brazil","coronavac","usd",10.31
+"fernandes_2022","Brazil","janssen","usd",10
+"kirwin_2021","Canada",NA,"usd",40
+"li_2022","United States",NA,"usd",19.5
+"lopez_2022","Spain","Pf","eur",15
+"lopez_2022","Spain","moderna","eur",20
+"lopez_2022","Spain","janssen","eur",7
+"lopez_2022","Spain","AZ","eur",3.5
+"morales_zamora_2022","Colombia",NA,"usd",5
+"morales_zamora_2022","Colombia",NA,"usd",10
+"siqueira_2022","Brazil","coronavac","usd",11.2
+"siqueira_2022","Brazil","AZ","usd",3.16
+"siqueira_2022","Brazil","Pf","usd",12
+"suphanchaimat_2021","Thailand",NA,"bhat",600
+"vaezi_2022","Iran","coronavac","usd",30
+"vaezi_2022","Iran","bbibp_corv","usd",36
+"vaezi_2022","Iran","mrna_1273","usd",37
+"vaezi_2022","Iran","bnt162b2","usd",19.5
+"vaezi_2022","Iran","rAd26-S_rAd5-S","usd",10
+"vaezi_2022","Iran","ChAdOx1-S","usd",5.5
+"vaezi_2022","Iran","Ad26COV2S","usd",10
+"xiong_2022","China",NA,"hkd",369
+"debrabant_2021","Denmark",NA,"dkk",150
+"debrabant_2021","Denmark",NA,"dkk",250
+"volodymyrovych_2021","Ukraine",NA,"uah",504
+"hagens_2021","Turkey",NA,"usd",10
+"hagens_2021","Turkey",NA,"usd",20
+"hagens_2021","Turkey",NA,"usd",30
+"pearson_2021","Pakistan",NA,"usd",3
+"pearson_2021","Pakistan",NA,"usd",6
+"pearson_2021","Pakistan",NA,"usd",10
+"sharker_2021","United States",NA,"usd",5.5
+"wang_2021","China","moderna","usd",31
+"wang_2021","China","Pf","usd",14
+"wang_2021","China","AZ","usd",5
+"jiang_2021",NA,NA,"usd",16.34
+"bartsch_2021","United States",NA,"usd",22.5
+"bartsch_2021","United States",NA,"usd",62.5
+"padula_2021","United States",NA,"usd",35
+"bartsch_2021","United States",NA,"usd",42.5
+"kohli_2021","United States",NA,"usd",35
+"marco_franco_2021","Italy",NA,"eur",30
+"orlewska_2022","Poland",NA,"pln",38.05
+"orangi_2022","Kenya",NA,"usd",7
+"fu_2022","China",NA,"usd",4
+"sandmann_2021","United Kingdom",NA,"gbp",15

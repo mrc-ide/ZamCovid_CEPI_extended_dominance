@@ -1,0 +1,65 @@
+---
+title: "summary_tables"
+output: html_document
+date: "2023-05-08"
+---
+
+```{r setup, include = FALSE, echo = FALSE}
+knitr::opts_chunk$set(echo = TRUE, comment = "")
+
+dalys <- res_table(nms, output = "dalys")
+cost <- res_table(nms, output = "cost")
+inc_cost <- res_table(nms, output = "inc_cost")
+nmb_low <- res_table(nms, output = "nmb_low")
+nmb_high <- res_table(nms, output = "nmb_high")
+```
+
+
+```{r}
+print(paste("Analysis assuming", healthcare, "healthcare"))
+```
+
+
+## DALYs averted
+
+```{r}
+print(knitr::kable(dalys, "latex"))
+```
+
+
+
+## Total costs
+
+```{r}
+print(knitr::kable(cost, "latex"))
+```
+
+
+## Incremental costs
+
+```{r}
+print(knitr::kable(inc_cost, "latex"))
+```
+
+## Low NMB
+
+```{r}
+print(knitr::kable(nmb_low, "latex"))
+```
+
+## High NMB
+
+```{r}
+print(knitr::kable(nmb_high, "latex"))
+```
+
+
+
+## Leaghe table
+
+```{r}
+league_table <- league_table %>% 
+  select(Delay, age_elig, intervention, Coverage, 
+           Status, total_cost, Inc_Effect_Fact, ICER_Fact, ICER_ED)
+print(knitr::kable(league_table, "latex"))
+```

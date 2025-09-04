@@ -1,0 +1,72 @@
+script: script.R
+
+parameters:
+    fit_short_run:
+      default: false
+      
+artefacts:
+  - data:
+      description: YLL, DALYs and costs input parameters
+      filenames:
+        - kabwe_cea.rds
+        - summary_tables.html
+  - staticgraph:
+      description: CEA plots
+      filenames:
+        - plots/fig1_cea_planes.png
+        - plots/fig2_icers_nmb_uncertainty.png
+        - plots/fig3_quarterly_nmb.png
+        - plots/si_dalys_hc_heatmap.png
+        - plots/si_dalys_vacc_heatmap.png
+        - plots/si_tornado_hc_high_wtp.png
+        - plots/si_tornado_hc_low_wtp.png
+        - plots/si_tornado_vacc_high_wtp.png
+        - plots/si_tornado_vacc_low_wtp.png
+        - plots/factual_dalys.png
+        # - plots/icer_nmb_vacc_vs_health.png
+        # - plots/cea_vacc_kabwe.png
+        # - plots/cea_health_kabwe.png
+        # - plots/icer_nmb_vacc_vs_hc_kabwe.png
+        # - plots/inc_cost_vacc_vs_hc_kabwe.png
+        # - plots/dalys_vacc_heatmap.png
+        # - plots/dalys_hc_heatmap.png
+        # - plots/age_vacc_heatmap_high_income.png
+        # - plots/age_vacc_heatmap_cepi.png
+        # - plots/age_vacc_heatmap_zambia.png
+        # - plots/tornado_vacc.png
+        # - plots/tornado_hc.png
+
+packages:
+  - tidyverse
+  - janitor
+  - rio
+  - epikit
+  - patchwork
+
+global_resources:
+  util.R: util.R
+
+sources:
+  - support.R
+  - plot.R
+  - plot_age_heatmaps.R
+
+resources:
+  - summary_tables.Rmd
+  - data/WPP2022_GEN_F01_DEMOGRAPHIC_INDICATORS_REV1.xlsx
+  - data/who_life_table_country.csv
+  - data/world_bank_class.xlsx
+  - data/who_choice.csv
+  - data/imf-dm-export.xls
+  - data/IHME_GBD_2019_DISABILITY_WEIGHTS_Y2020M010D15.XLSX
+  - data/nudge-list-public.xlsx
+  - data/API_NY.GDP.PCAP.CD_DS2_en_csv_v2_31681.csv
+
+depends:
+  - ZamCovid_kabwe_simulation:
+      id: latest(parameter:fit_short_run == fit_short_run && parameter:scenario == "counterfactual" && parameter:healthcare == "central")
+      use:
+         scenarios.rds: simulation_results.rds
+
+requester: ZamCovid
+author: ZamCovid

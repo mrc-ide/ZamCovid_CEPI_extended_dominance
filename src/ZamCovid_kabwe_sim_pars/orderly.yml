@@ -1,0 +1,52 @@
+script: script.R
+
+parameters:
+    scenario: ~
+    min_age_vacc: ~
+    debugging:
+      default: false
+    fit_short_run:
+      default: false
+    low_income:
+      default: true
+    fit_assumptions:
+      default: "central"
+    healthcare:
+      default: "central"
+      
+artefacts:
+  - data:
+      description: prepared simulation parameters
+      filenames:
+        - simulation_parameters.rds
+
+packages:
+  - tidyverse
+  - janitor
+  - rio
+  - epikit
+
+global_resources:
+  util.R: util.R
+
+sources:
+  - support.R
+
+resources:
+  - data/WPP2022_GEN_F01_DEMOGRAPHIC_INDICATORS_REV1.xlsx
+  - data/who_life_table_country.csv
+  - data/world_bank_class.xlsx
+  - data/who_choice.csv
+  - data/IHME_GBD_2019_DISABILITY_WEIGHTS_Y2020M010D15.XLSX
+  - data/API_NY.GDP.PCAP.CD_DS2_en_csv_v2_31681.csv
+  - data/owid-covid-data.csv
+  - data/rt_scenarios.csv
+
+depends:
+  - ZamCovid_kabwe_fits:
+      id: latest(parameter:assumptions == fit_assumptions && parameter:deterministic == FALSE && parameter:short_run == fit_short_run)
+      use:
+         fits.rds: outputs/fit.rds
+
+requester: ZamCovid
+author: ZamCovid

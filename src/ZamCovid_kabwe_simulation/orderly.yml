@@ -1,0 +1,81 @@
+script: script.R
+
+parameters:
+    n_par: ~
+    fit_short_run:
+      default: true
+    fit_assumptions:
+      default: "central"
+    scenario:
+      default: "counterfactual"
+    min_age_vacc:
+      default: "counterfactual"
+    debugging:
+      default: false
+    low_income:
+      default: true
+    healthcare:
+      default: "central"
+
+artefacts:
+  - data:
+      description: simulation outputs
+      filenames:
+        - simulation_results.rds
+        - ext_dom.rds
+  - staticgraph:
+      description: simulation plots
+      filenames:
+        - plots/figure_2.png
+        - plots/figure_3.png
+        - plots/si_inf_averted.png
+        - plots/si_vacc_ifr.png
+        - plots/si_vacc_Rt.png
+        - plots/si_vacc_infections.png
+        - plots/si_vacc_hosp_occup.png
+        - plots/si_vacc_deaths.png
+        - plots/si_vacc_prop_vaccinated.png
+        - plots/si_vacc_prop_immune.png
+        - plots/si_health_ifr.png
+        - plots/si_health_Rt.png
+        - plots/si_health_infections.png
+        - plots/si_health_deaths.png
+        - plots/si_health_prop_immune.png
+        - plots/si_health_hosp_occup.png
+        - plots/thesis_vacc_coverage_age.png
+        - plots/thesis_inf_ratio_age.png
+        - plots/thesis_hosp_ratio_age.png
+        - plots/thesis_deaths_ratio_age.png
+
+global_resources:
+  util.R: util.R
+  
+sources:
+  - R/simulate_vaccination.R
+  - R/simulate_theoretical.R
+  - R/support.R
+  - R/prepare_beta.R
+  - R/plot.R
+  - R/process_ext_dominance.R
+
+resources:
+  - paper_numbers.Rmd
+
+packages:
+  - ZamCovid
+  - dplyr
+  - tidyr
+  - ggplot2
+  - patchwork
+  - stringr
+  - lubridate
+  - tibble
+  
+depends:
+  - ZamCovid_kabwe_sim_pars:
+      id: latest(parameter:scenario == scenario && parameter:min_age_vacc == min_age_vacc && parameter:debugging == debugging && parameter:low_income == low_income && parameter:fit_short_run == fit_short_run && parameter:fit_assumptions == fit_assumptions && parameter:healthcare == healthcare)
+      use:
+         inputs/sim_pars.rds: simulation_parameters.rds
+
+requester: ZamCovid
+author: Pablo

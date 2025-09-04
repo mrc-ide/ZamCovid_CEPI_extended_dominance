@@ -1,0 +1,56 @@
+---
+title: "summary_tables"
+output: html_document
+date: Sys.Date()
+---
+
+```{r setup, include = FALSE, echo = FALSE}
+knitr::opts_chunk$set(echo = TRUE, comment = "")
+
+
+dalys <- totals_table(cea_results, "dalys")
+costs <- totals_table(cea_results, "cost")
+icers <- totals_table(cea_results, "icers")
+nmb <- totals_table(cea_results, "nmb")
+
+```
+
+
+
+```{r}
+print(paste("Analysis assuming", healthcare, "healthcare"))
+```
+
+
+## Factual
+```{r}
+print(totals_factual(factual))
+
+```
+
+## DALYs averted
+
+```{r}
+print(knitr::kable(dalys, "latex"))
+```
+
+
+
+## Total costs
+
+```{r}
+print(knitr::kable(costs, "latex"))
+```
+
+
+## Incremental cost-effectiveness ratio
+
+```{r}
+print(knitr::kable(icers, "latex"))
+```
+
+## NMB
+
+```{r}
+print(knitr::kable(nmb, "latex"))
+```

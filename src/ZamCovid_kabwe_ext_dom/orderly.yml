@@ -1,0 +1,103 @@
+script: script.R
+
+parameters:
+    fit_short_run:
+      default: false
+    healthcare:
+      default: "central"
+      
+artefacts:
+  - data:
+      description: Extended dominance results
+      filenames:
+        - summary_tables.html
+        - regression_nmb_low.xlsx
+        - regression_nmb_high.xlsx
+  - staticgraph:
+      description: ED plots
+      filenames:
+        - ext_dominance_vacc.png
+        - ext_dominance_comb.png
+        - ext_dominance_all.png
+        - cea_plane_dominated.png
+        - cea_uncertainty.png
+        - cea_incremental_nmb.png
+        - cea_incremental_nmb_facet.png
+        - violin_dalys.png
+        - violin_cost.png
+        - violin_inc_cost.png
+        - violin_nmb_low.png
+        - violin_nmb_high.png
+
+packages:
+  - tidyverse
+  - janitor
+  - rio
+  - epikit
+  - patchwork
+  - paletteer
+
+global_resources:
+  util.R: util.R
+
+sources:
+  - support.R
+  - plot.R
+  
+resources:
+  - summary_tables.Rmd
+
+
+depends:
+  - ZamCovid_kabwe_simulation:
+      id: latest(parameter:fit_short_run == fit_short_run && parameter:scenario == "ext_dominance" && parameter:min_age_vacc == "ed_12_plus" && parameter:healthcare == healthcare)
+      use:
+         res/12_plus.rds: ext_dom.rds
+  - ZamCovid_kabwe_simulation:
+      id: latest(parameter:fit_short_run == fit_short_run && parameter:scenario == "ext_dominance" && parameter:min_age_vacc == "ed_20_plus" && parameter:healthcare == healthcare)
+      use:
+         res/20_plus.rds: ext_dom.rds
+  - ZamCovid_kabwe_simulation:
+      id: latest(parameter:fit_short_run == fit_short_run && parameter:scenario == "ext_dominance" && parameter:min_age_vacc == "ed_30_plus" && parameter:healthcare == healthcare)
+      use:
+         res/30_plus.rds: ext_dom.rds
+  - ZamCovid_kabwe_simulation:
+      id: latest(parameter:fit_short_run == fit_short_run && parameter:scenario == "ext_dominance" && parameter:min_age_vacc == "ed_40_plus" && parameter:healthcare == healthcare)
+      use:
+         res/40_plus.rds: ext_dom.rds
+  - ZamCovid_kabwe_simulation:
+      id: latest(parameter:fit_short_run == fit_short_run && parameter:scenario == "ext_dominance" && parameter:min_age_vacc == "ed_50_plus" && parameter:healthcare == healthcare)
+      use:
+         res/50_plus.rds: ext_dom.rds
+  - ZamCovid_kabwe_simulation:
+      id: latest(parameter:fit_short_run == fit_short_run && parameter:scenario == "ext_dominance" && parameter:min_age_vacc == "ed_65_plus" && parameter:healthcare == healthcare)
+      use:
+         res/65_plus.rds: ext_dom.rds
+
+  - ZamCovid_kabwe_simulation:
+      id: latest(parameter:fit_short_run == fit_short_run && parameter:scenario == "ext_dominance_comb" && parameter:min_age_vacc == "ed_12_plus" && parameter:healthcare == healthcare)
+      use:
+         res/12_plus_comb.rds: ext_dom.rds
+  - ZamCovid_kabwe_simulation:
+      id: latest(parameter:fit_short_run == fit_short_run && parameter:scenario == "ext_dominance_comb" && parameter:min_age_vacc == "ed_20_plus" && parameter:healthcare == healthcare)
+      use:
+         res/20_plus_comb.rds: ext_dom.rds
+  - ZamCovid_kabwe_simulation:
+      id: latest(parameter:fit_short_run == fit_short_run && parameter:scenario == "ext_dominance_comb" && parameter:min_age_vacc == "ed_30_plus" && parameter:healthcare == healthcare)
+      use:
+         res/30_plus_comb.rds: ext_dom.rds
+  - ZamCovid_kabwe_simulation:
+      id: latest(parameter:fit_short_run == fit_short_run && parameter:scenario == "ext_dominance_comb" && parameter:min_age_vacc == "ed_40_plus" && parameter:healthcare == healthcare)
+      use:
+         res/40_plus_comb.rds: ext_dom.rds
+  - ZamCovid_kabwe_simulation:
+      id: latest(parameter:fit_short_run == fit_short_run && parameter:scenario == "ext_dominance_comb" && parameter:min_age_vacc == "ed_50_plus" && parameter:healthcare == healthcare)
+      use:
+         res/50_plus_comb.rds: ext_dom.rds
+  - ZamCovid_kabwe_simulation:
+      id: latest(parameter:fit_short_run == fit_short_run && parameter:scenario == "ext_dominance_comb" && parameter:min_age_vacc == "ed_65_plus" && parameter:healthcare == healthcare)
+      use:
+         res/65_plus_comb.rds: ext_dom.rds
+
+requester: ZamCovid
+author: ZamCovid
